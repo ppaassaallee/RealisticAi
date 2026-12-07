@@ -57,7 +57,7 @@ export default function Page() {
         >
           <div className={styles.portrait}>
             <img
-              src="/juliana-realistic.png"
+              src="/juliana-counter.png"
               alt={t(
                 "Juliana, virtual banking assistant",
                 "Juliana, asesora virtual de banca",
@@ -86,7 +86,7 @@ export default function Page() {
         >
           <div className={styles.portrait}>
             <img
-              src="/lucia-realistic.png"
+              src="/lucia-counter.png"
               alt={t(
                 "Lucía, virtual restaurant host",
                 "Lucía, anfitriona virtual del restaurante",

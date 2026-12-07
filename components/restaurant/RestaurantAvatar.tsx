@@ -344,7 +344,7 @@ export default function RestaurantAvatar({
   return (
     <div className="avatar-scene">
       <img
-        src="/lucia-realistic.png"
+        src="/lucia-counter.png"
         alt="Lucía, virtual restaurant host portrait preview"
         className={hasVideo ? "hidden" : ""}
       />

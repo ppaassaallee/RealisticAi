@@ -98,7 +98,7 @@ export default function ExperienceNavigation() {
             aria-current={pathname === "/juliana" ? "page" : undefined}
             aria-disabled={busy}
           >
-            <img src="/juliana-realistic.png" alt="" />
+            <img src="/juliana-counter.png" alt="" />
             <span>
               Juliana<small>{t("Banking", "Banca")}</small>
             </span>
@@ -109,7 +109,7 @@ export default function ExperienceNavigation() {
             aria-current={pathname === "/lucia" ? "page" : undefined}
             aria-disabled={busy}
           >
-            <img src="/lucia-realistic.png" alt="" />
+            <img src="/lucia-counter.png" alt="" />
             <span>
               Lucía<small>{t("Restaurants", "Restaurantes")}</small>
             </span>

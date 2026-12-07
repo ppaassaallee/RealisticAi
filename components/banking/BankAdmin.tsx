@@ -149,7 +149,7 @@ export default function BankAdmin({
               </div>
             </article>
             <article className="bank-platform-card">
-              <img src="/juliana-realistic.png" alt="Juliana" />
+              <img src="/juliana-counter.png" alt="Juliana" />
               <div>
                 <span className="bank-eyebrow">ONESOURCE</span>
                 <h2>Juliana</h2>
