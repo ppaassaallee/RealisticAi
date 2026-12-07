@@ -1,5 +1,6 @@
 {$DEMO_HOST} {
-  basic_auth {
+  @staff path /staff /staff/* /analytics /analytics/* /demo /demo/* /juliana/admin /juliana/admin/* /juliana/analytics /juliana/analytics/*
+  basic_auth @staff {
     {$DEMO_USER} {$DEMO_PASSWORD_HASH}
   }
   header {

@@ -12,6 +12,8 @@ services:
       BANK_DATA_FILE: /app/data/juliana/store.json
       TAVUS_CALL_LIMIT: "1"
       TAVUS_USAGE_FILE: /app/data/tavus-usage.json
+      TAVUS_DAILY_MAX_MINUTES: "60"
+      TAVUS_DAILY_USAGE_FILE: /app/data/tavus-daily-usage.json
     volumes:
       - /opt/ai-kiosk/data:/app/data
     expose:

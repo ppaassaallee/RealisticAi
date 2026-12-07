@@ -3,6 +3,33 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { tavus, endConversation } from "../lib/tavus";
+import { reserveCall, releaseCall } from "../lib/call-cap";
+
+test("public daily allowance persists across early closes, blocks before provider usage, and rolls over", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kiosk-daily-"));
+  const keys = ["TAVUS_CALL_LIMIT", "TAVUS_USAGE_FILE", "TAVUS_DAILY_MAX_MINUTES", "TAVUS_DAILY_USAGE_FILE"];
+  const old = keys.map(k => process.env[k]);
+  process.env.TAVUS_CALL_LIMIT = "1";
+  process.env.TAVUS_USAGE_FILE = path.join(dir, "calls.json");
+  process.env.TAVUS_DAILY_MAX_MINUTES = "10";
+  process.env.TAVUS_DAILY_USAGE_FILE = path.join(dir, "daily.json");
+  try {
+    const first = reserveCall();
+    expect(() => reserveCall()).toThrow("Another demo call");
+    releaseCall(first);
+    releaseCall(reserveCall());
+    expect(() => reserveCall()).toThrow("Today's demo voice allowance");
+    const ledger = JSON.parse(fs.readFileSync(process.env.TAVUS_DAILY_USAGE_FILE, "utf8"));
+    expect(ledger.reservedSeconds).toBe(600);
+    ledger.day = "2000-01-01";
+    fs.writeFileSync(process.env.TAVUS_DAILY_USAGE_FILE, JSON.stringify(ledger));
+    releaseCall(reserveCall());
+    expect(JSON.parse(fs.readFileSync(process.env.TAVUS_DAILY_USAGE_FILE,"utf8")).reservedSeconds).toBe(300);
+  } finally {
+    keys.forEach((key, i) => { if(old[i]===undefined) delete process.env[key]; else process.env[key]=old[i]; });
+    fs.rmSync(dir, {recursive:true, force:true});
+  }
+});
 
 test("cloud cap shares one slot, persists uncertainty and releases successful closures", async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kiosk-cap-"));
