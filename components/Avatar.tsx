@@ -328,7 +328,7 @@ export default function Avatar({
   return (
     <div className="avatar-scene">
       <img
-        src="/alex-preview.png"
+        src="/alex-realistic.png"
         alt="Alex, friendly AI concierge portrait preview"
         className={hasVideo ? "hidden" : ""}
       />

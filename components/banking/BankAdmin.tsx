@@ -136,7 +136,7 @@ export default function BankAdmin({
           </p>
           <div className="bank-platform-grid">
             <article className="bank-platform-card">
-              <img src="/alex-preview.png" alt="Alex" />
+              <img src="/alex-realistic.png" alt="Alex" />
               <div>
                 <span className="bank-eyebrow">HEALTHCARE CONCIERGE</span>
                 <h2>Alex</h2>
@@ -149,7 +149,7 @@ export default function BankAdmin({
               </div>
             </article>
             <article className="bank-platform-card">
-              <img src="/juliana-preview.png" alt="Juliana" />
+              <img src="/juliana-realistic.png" alt="Juliana" />
               <div>
                 <span className="bank-eyebrow">ONESOURCE</span>
                 <h2>Juliana</h2>

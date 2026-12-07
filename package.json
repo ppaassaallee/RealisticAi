@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "setup:tavus": "node --env-file=.env.local --import tsx scripts/setup-tavus.ts",
-    "setup:juliana": "node --env-file=.env.local --import tsx scripts/setup-juliana.ts"
+    "setup:juliana": "node --env-file=.env.local --import tsx scripts/setup-juliana.ts",
+    "setup:lucia": "node --env-file=.env.local --import tsx scripts/setup-lucia.ts"
   },
   "repository": {
     "type": "git",

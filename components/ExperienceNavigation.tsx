@@ -17,9 +17,11 @@ export default function ExperienceNavigation() {
       const api =
         pathname === "/kiosk"
           ? "/api/action"
-          : pathname === "/juliana"
-            ? "/api/juliana"
-            : null;
+          : pathname === "/lucia"
+            ? "/api/lucia"
+            : pathname === "/juliana"
+              ? "/api/juliana"
+              : null;
       if (api) {
         const response = await fetch(api, {
           method: "POST",
@@ -38,7 +40,10 @@ export default function ExperienceNavigation() {
       window.location.assign(href);
     } catch {
       setError(
-        t("We could not close your session. Please try again before switching.", "No pudimos cerrar la sesión. Intentá de nuevo antes de cambiar."),
+        t(
+          "We could not close your session. Please try again before switching.",
+          "No pudimos cerrar la sesión. Intentá de nuevo antes de cambiar.",
+        ),
       );
       setBusy(false);
     }
@@ -52,7 +57,10 @@ export default function ExperienceNavigation() {
     };
   return (
     <header className={styles.shell}>
-      <nav className={styles.bar} aria-label={t("Demo navigation", "Navegación de demos")}>
+      <nav
+        className={styles.bar}
+        aria-label={t("Demo navigation", "Navegación de demos")}
+      >
         <a
           href="/platform"
           onClick={link("/platform")}
@@ -78,7 +86,7 @@ export default function ExperienceNavigation() {
             aria-current={pathname === "/kiosk" ? "page" : undefined}
             aria-disabled={busy}
           >
-            <img src="/alex-preview.png" alt="" />
+            <img src="/alex-realistic.png" alt="" />
             <span>
               Alex<small>{t("Healthcare", "Salud")}</small>
             </span>
@@ -90,13 +98,30 @@ export default function ExperienceNavigation() {
             aria-current={pathname === "/juliana" ? "page" : undefined}
             aria-disabled={busy}
           >
-            <img src="/juliana-preview.png" alt="" />
+            <img src="/juliana-realistic.png" alt="" />
             <span>
               Juliana<small>{t("Banking", "Banca")}</small>
             </span>
           </a>
+          <a
+            href="/lucia"
+            onClick={link("/lucia")}
+            aria-current={pathname === "/lucia" ? "page" : undefined}
+            aria-disabled={busy}
+          >
+            <img src="/lucia-realistic.png" alt="" />
+            <span>
+              Lucía<small>{t("Restaurants", "Restaurantes")}</small>
+            </span>
+          </a>
         </div>
-        <button type="button" className={styles.language} onClick={() => setLanguage(language === "en" ? "es" : "en")} aria-label={t("Switch to Spanish", "Cambiar a inglés")} lang={language === "en" ? "es" : "en"}>
+        <button
+          type="button"
+          className={styles.language}
+          onClick={() => setLanguage(language === "en" ? "es" : "en")}
+          aria-label={t("Switch to Spanish", "Cambiar a inglés")}
+          lang={language === "en" ? "es" : "en"}
+        >
           {language === "en" ? "Español" : "English"}
         </button>
         <details className={styles.team}>
@@ -107,31 +132,41 @@ export default function ExperienceNavigation() {
           <div className={styles.menu}>
             <strong>{t("Team area", "Área del equipo")}</strong>
             <p>
-              {t("Staff credentials required. To present a demo, choose Alex or Juliana.", "Requiere una credencial de personal. Para presentar una demo, elegí Alex o Juliana.")}
+              {t(
+                "Staff credentials required. To present a demo, choose Alex, Juliana, or Lucía.",
+                "Requiere una credencial de personal. Para presentar una demo, elegí Alex, Juliana o Lucía.",
+              )}
             </p>
             <span>{t("ALEX \u00b7 HEALTHCARE", "ALEX · SALUD")}</span>
             <a href="/staff" onClick={link("/staff")}>
               {t("Reception", "Recepción")} <ArrowUpRight size={14} />
             </a>
             <a href="/analytics" onClick={link("/analytics")}>
-              {t("Alex analytics", "Analítica de Alex")} <ArrowUpRight size={14} />
+              {t("Alex analytics", "Analítica de Alex")}{" "}
+              <ArrowUpRight size={14} />
             </a>
             <a href="/demo" onClick={link("/demo")}>
-              {t("Prepare sample data", "Preparar datos de prueba")} <ArrowUpRight size={14} />
+              {t("Prepare sample data", "Preparar datos de prueba")}{" "}
+              <ArrowUpRight size={14} />
             </a>
             <span>{t("JULIANA \u00b7 BANKING", "JULIANA · BANCA")}</span>
             <a href="/juliana/admin" onClick={link("/juliana/admin")}>
               {t("Administration", "Administración")} <ArrowUpRight size={14} />
             </a>
             <a href="/juliana/analytics" onClick={link("/juliana/analytics")}>
-              {t("Juliana analytics", "Analítica de Juliana")} <ArrowUpRight size={14} />
+              {t("Juliana analytics", "Analítica de Juliana")}{" "}
+              <ArrowUpRight size={14} />
             </a>
           </div>
         </details>
       </nav>
       {(busy || error) && (
         <div className={styles.message} role={error ? "alert" : "status"}>
-          {error || t("Closing your current session…", "Cerrando la sesión actual para cambiar…")}
+          {error ||
+            t(
+              "Closing your current session…",
+              "Cerrando la sesión actual para cambiar…",
+            )}
         </div>
       )}
     </header>

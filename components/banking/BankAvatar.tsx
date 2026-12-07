@@ -343,7 +343,7 @@ export default function BankAvatar({
   return (
     <div className="avatar-scene">
       <img
-        src="/juliana-preview.png"
+        src="/juliana-realistic.png"
         alt="Juliana, virtual banking assistant portrait preview"
         className={hasVideo ? "hidden" : ""}
       />

@@ -146,7 +146,7 @@ export default function Analytics() {
         </a>
         <div className="sidebar-bottom">
           <div className="sidebar-alex">
-            <img src="/alex-preview.png" alt="" />
+            <img src="/alex-realistic.png" alt="" />
             <div>
               <strong>Alex</strong>
               <span>Patient concierge</span>

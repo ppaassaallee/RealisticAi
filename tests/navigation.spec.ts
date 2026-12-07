@@ -16,14 +16,14 @@ test("demo home and switching need no administrator credentials or paid calls", 
     r.fulfill({ json: { allowed: false } }),
   );
   await page.goto("/platform");
-  await expect(page.getByRole("heading", { name: /Two assistants/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Three assistants/ })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.getByRole("button", { name: "Switch to Spanish" }).click();
-  await expect(page.getByRole("heading", { name: /Dos asistentes/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Tres asistentes/ })).toBeVisible();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(
-    page.getByRole("heading", { name: /Dos asistentes/ }),
+    page.getByRole("heading", { name: /Tres asistentes/ }),
   ).toBeVisible();
   expect(adminRequests).toBe(0);
   await page
